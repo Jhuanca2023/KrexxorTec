@@ -99,18 +99,20 @@ const steps = [[L('Descubrir', 'Discover'), L('Talleres para entender procesos, 
   [L('Diseñar', 'Design'), L('Prototipos navegables validados con usuarios reales.', 'Clickable prototypes validated with real users.')],
   [L('Construir', 'Build'), L('Sprints quincenales con entregas que funcionan.', 'Biweekly sprints with working deliveries.')],
   [L('Acompañar', 'Support'), L('Lanzamiento, capacitación, helpdesk y mejoras.', 'Launch, training, helpdesk and improvements.')]];
-const team = [['assets/img/equipo/movil.jpg', L('Desarrollo móvil', 'Mobile development'), L('iOS, Android y Flutter', 'iOS, Android and Flutter')],
-  ['assets/img/equipo/arquitectura.jpg', L('Arquitectura de software', 'Software architecture'), L('Backend, APIs y nube', 'Backend, APIs and cloud')],
-  ['assets/img/equipo/soporte.jpg', L('Soporte y helpdesk', 'Support & helpdesk'), L('Asistencia remota 24/7', '24/7 remote assistance')],
-  ['assets/img/equipo/web.jpg', L('Diseño y desarrollo web', 'Web design & development'), L('UX/UI, frontend y rendimiento', 'UX/UI, frontend and performance')],
-  ['assets/img/equipo/marketing.jpg', L('Marketing digital y ventas', 'Digital marketing & sales'), L('Estrategia, campañas y clientes', 'Strategy, campaigns and clients')]];
+// Equipo: completa "name" y "in" (URL de LinkedIn) cuando los tengas.
+const team = [{ img: 'assets/img/equipo/movil.jpg', name: '', in: '', r: L('Desarrollo móvil', 'Mobile development'), d: L('iOS, Android y Flutter', 'iOS, Android and Flutter') },
+  { img: 'assets/img/equipo/arquitectura.jpg', name: '', in: '', r: L('Arquitectura de software', 'Software architecture'), d: L('Backend, APIs y nube', 'Backend, APIs and cloud') },
+  { img: 'assets/img/equipo/soporte.jpg', name: '', in: '', r: L('Soporte y helpdesk', 'Support & helpdesk'), d: L('Asistencia remota 24/7', '24/7 remote assistance') },
+  { img: 'assets/img/equipo/web.jpg', name: '', in: '', r: L('Desarrollo web', 'Web development'), d: L('UX/UI, frontend y rendimiento', 'UX/UI, frontend and performance') },
+  { img: 'assets/img/equipo/marketing.jpg', name: '', in: '', r: L('Marketing y ventas', 'Marketing & sales'), d: L('Marketing digital y clientes', 'Digital marketing and clients') }];
+const IN_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>';
 function render() {
   const VIMG = ['mg:p-claridad', 'mg:p-equipo-oficina', 'mg:p-calidad', 'mg:p-sysadmin', 'mg:p-mejora'], VSH = ['blob', 'blob', 'blob', 'blob', 'blob'];
   $('#vals').innerHTML = vals.map((v, i) => `<article class="vcard v${i + 1}" data-io style="--i:${i}"><div class="vph shape ${VSH[i]}"><img src="${img(VIMG[i], 700)}" alt="" loading="lazy"></div><div class="vtx"><span class="n">0${i + 1}</span><h3>${t(v[0])}</h3><p>${t(v[1])}</p></div><span class="vglow" aria-hidden="true"></span></article>`).join('');
   if (!window.__vio) { window.__vio = new IntersectionObserver(es => es.forEach(e => { e.target.classList.toggle('in', e.isIntersecting); e.target.classList.toggle('above', !e.isIntersecting && e.boundingClientRect.top < 0); }), { threshold: .18 }); }
   document.querySelectorAll('[data-io]').forEach(el => window.__vio.observe(el));
   $('#tl').innerHTML = steps.map((s, i) => `<div class="rv d${i % 4}"><span class="n">0${i + 1}</span><h4>${t(s[0])}</h4><p>${t(s[1])}</p></div>`).join('');
-  $('#team').innerHTML = team.map((m, i) => `<figure class="member rv d${i % 4}"><div class="m-av"><img src="${m[0]}" alt="${t(m[1])}" width="100" height="100" loading="lazy"></div><figcaption><b>${t(m[1])}</b><span>${t(m[2])}</span></figcaption></figure>`).join('');
+  $('#team').innerHTML = team.map((m, i) => { const ttl = m.name || t(m.r), sub = m.name ? t(m.r) : t(m.d); const ico = m.in ? `<a class="m-in" href="${m.in}" target="_blank" rel="noopener" aria-label="LinkedIn de ${ttl}">${IN_ICO}</a>` : `<span class="m-in" title="LinkedIn">${IN_ICO}</span>`; return `<figure class="member rv d${i % 4}"><img src="${m.img}" alt="${ttl}" width="100" height="100" loading="lazy"><figcaption><b>${ttl}${ico}</b><span>${sub}</span></figcaption></figure>`; }).join('');
   KX.refresh();
 }
 KX.onLang(render);
