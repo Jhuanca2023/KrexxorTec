@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Servicios — KREXXOR TECH</title><meta name="description" content="Software a medida, desarrollo web, apps móviles, UI/UX, IA, cloud y helpdesk en Trujillo, Perú.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Iosevka+Charon+Mono:wght@500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="services" data-title-en="Services — KREXXOR TECH">
+<main id="main">
+<section class="sv-hero">
+  <div class="wrap">
+    <nav class="crumbs rv" aria-label="Breadcrumb"><a href="index.html" data-en="Home">Inicio</a><span data-en="Services">Servicios</span></nav>
+    <div class="g12">
+      <h1 class="mega-title" data-lines data-en="Nine crafts,<br>one <span class='em'>team</span>">Nueve oficios,<br>un solo <span class="em">equipo</span></h1>
+      <p class="lead rv d2" data-en="From the first sketch to support after launch. You talk to the same people throughout the project.">Del primer boceto al soporte después del lanzamiento. Hablas con las mismas personas durante todo el proyecto.</p>
+    </div>
+    <div class="strip">
+      <div class="mask"><img data-src="photo-1600880292203-757bb62b4baf" alt="Equipo en reunión de trabajo" loading="lazy"></div>
+      <div class="mask"><img data-src="mg:p-ecommerce-hombre" alt="Emprendedor gestionando su tienda online" loading="lazy"></div>
+      <div class="mask"><img data-src="mg:p-pago-celular" alt="Clienta pagando con su celular" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head-row">
+      <div><span class="label" data-en="Index">Índice</span><h2 data-lines data-en="Choose a service<br>to see the detail">Elige un servicio<br>para ver el detalle</h2></div>
+      <span class="muted rv" data-en="09 specialties">09 especialidades</span>
+    </div>
+    <div class="acc" id="acc"></div>
+  </div>
+</section>
+
+<section class="sec cream">
+  <div class="wrap g12" style="row-gap:40px;align-items:end">
+    <div style="grid-column:1/span 8"><span class="label" data-en="Not sure where to start?">¿No sabes por dónde empezar?</span>
+      <p class="quote-big rv" style="margin-top:24px" data-en="Most projects combine two or three services. We help you prioritize so you invest in what moves the business first.">La mayoría de proyectos combina dos o tres servicios. Te ayudamos a priorizar para que inviertas primero en lo que mueve el negocio.</p></div>
+    <div style="grid-column:10/span 3" class="rv d2"><a class="btn" href="contacto.html?tipo=diagnostico"><span data-en="Free assessment">Diagnóstico gratuito</span> <i class="arr"></i></a></div>
+  </div>
+</section>
+</main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+(() => {
+const { t, L, img } = KX, $ = s => document.querySelector(s);
+document.querySelectorAll('img[data-src]').forEach(i => i.src = img(i.dataset.src, 1400));
+let open = 0;
+function render() {
+  $('#acc').innerHTML = KX.services.map((s, i) => `<div class="acc-item ${i === open ? 'open' : ''}" id="${s.slug}">
+    <button class="acc-h" aria-expanded="${i === open}" aria-controls="b-${s.slug}"><span class="n">${String(i + 1).padStart(2, '0')}</span><h2>${t(s.name)}</h2><i class="pm"></i></button>
+    <div class="acc-b" id="b-${s.slug}"><div><div class="acc-in">
+      <div class="tx"><p class="lead">${t(s.lead)}</p>
+        <ul class="ticks">${t(s.features).map(f => `<li>${f}</li>`).join('')}</ul>
+        <p class="stack-line"><b>Stack</b>${s.stack.join(' · ')}</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:30px"><a class="btn btn-sm" href="servicio.html?s=${s.slug}">${t(L('Ver servicio', 'View service'))} ${KX.arr}</a><a class="btn btn-sm btn-line" href="contacto.html?servicio=${s.slug}">${t(L('Cotizar', 'Get a quote'))}</a></div></div>
+      <div class="ph"><img src="${img(s.img, 1200)}" alt="" loading="lazy"></div>
+    </div></div></div></div>`).join('');
+  document.querySelectorAll('.acc-h').forEach((b, i) => b.addEventListener('click', () => {
+    const it = b.parentElement, v = !it.classList.contains('open');
+    document.querySelectorAll('.acc-item').forEach(x => { x.classList.remove('open'); x.querySelector('.acc-h').setAttribute('aria-expanded', 'false'); });
+    if (v) { it.classList.add('open'); b.setAttribute('aria-expanded', 'true'); open = i; } else open = -1;
+  }));
+  KX.refresh();
+}
+const h = location.hash.slice(1), idx = KX.services.findIndex(s => s.slug === h); if (idx >= 0) open = idx;
+KX.onLang(render);
+if (idx >= 0) setTimeout(() => document.getElementById(h).scrollIntoView({ block: 'start' }), 200);
+})();
+</script>
+</body>
+</html>

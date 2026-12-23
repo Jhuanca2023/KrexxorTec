@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caso — KREXXOR TECH</title><meta name="description" content="Detalle de caso demostrativo de KREXXOR TECH.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Iosevka+Charon+Mono:wght@500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="cases" data-hdr="over" data-title-en="Case study — KREXXOR TECH">
+<main id="main">
+<section class="cd-hero on-photo">
+  <img id="h-img" data-px=".12" alt="">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html" data-en="Home">Inicio</a><a href="casos.html" data-en="Case studies">Casos de éxito</a><span id="crumb"></span></nav>
+    <div class="meta-row"><span id="h-client"></span><span id="h-sector"></span><span class="demo-note" style="margin-left:6px" data-en="Illustrative case">Caso demostrativo</span></div>
+    <h1 id="h-title"></h1>
+  </div>
+</section>
+<section><div class="wrap"><dl class="facts-row" id="facts"></dl></div></section>
+
+<section class="sec">
+  <div class="wrap two">
+    <div class="a"><span class="label" data-en="The challenge">El reto</span><h2 class="rv" data-en="What wasn't working">Lo que no funcionaba</h2></div>
+    <div class="b"><p class="big rv" id="problem"></p></div>
+    <div class="a"><span class="label coral" data-en="The solution">La solución</span><h2 class="rv" data-en="What we built">Lo que construimos</h2></div>
+    <div class="b"><p class="big rv" id="solution"></p><p class="stack-line rv" id="stack" style="margin-top:28px"></p></div>
+  </div>
+</section>
+
+<section class="sec bone">
+  <div class="wrap">
+    <div class="sec-head-row"><div><span class="label" data-en="Technologies">Tecnologías</span><h2 data-lines data-en="The stack<br>behind the product">El stack<br>detrás del producto</h2></div><span class="demo-note rv" data-en="Reference images">Imágenes referenciales</span></div>
+    <div class="tech-big rv" id="tech" style="margin-bottom:clamp(50px,6vw,90px)"></div>
+    <div class="cd-gal">
+      <div class="g1 rv"><div class="shape blob-b"><img id="g-img" alt="" loading="lazy"></div></div>
+      <div class="g2 rv d2"><div class="panel-c" id="pc"><div class="device"><div class="scr"><span class="notch"></span><div class="app" id="app"></div></div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec night">
+  <div class="wrap">
+    <div class="sec-head-row"><div><span class="label" data-en="Results">Resultados</span><h2 data-lines data-en="Measurable<br>impact">Impacto<br>medible</h2></div>
+      <span class="demo-note rv" data-en="Example figures for illustration">Cifras de ejemplo con fines ilustrativos</span></div>
+    <div class="bignums" id="nums"></div>
+  </div>
+</section>
+
+<section class="sec" style="padding-bottom:0"><div class="wrap"><div class="cta-q rv"><div><span class="label" style="color:rgba(252,234,213,.7)" data-en="Your project">Tu proyecto</span><h2 style="margin-top:16px" data-en="Do you have a similar challenge?">¿Tienes un reto parecido?</h2><p data-en="We'll analyze it with you in a free 30-minute assessment.">Lo analizamos contigo en un diagnóstico gratuito de 30 minutos.</p></div>
+  <div class="acts"><a class="btn" href="contacto.html?tipo=diagnostico"><span data-en="Book an assessment">Agendar diagnóstico</span> <i class="arr"></i></a><a class="btn btn-line" href="casos.html"><span data-en="See more cases">Ver más casos</span></a></div><span class="orb"></span><span class="torus"></span></div></div></section>
+<section><div class="wrap"><a class="next-link" id="next"><div><small data-en="Next case">Siguiente caso</small><b></b></div><i class="arr"></i></a></div></section>
+</main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+(() => {
+const { t, L, img } = KX, $ = s => document.querySelector(s);
+const slug = new URLSearchParams(location.search).get('c');
+const i = Math.max(0, KX.cases.findIndex(c => c.slug === slug)), c = KX.cases[i], nx = KX.cases[(i + 1) % KX.cases.length];
+const svcMap = { software: 'software-a-medida', mobile: 'apps-moviles', ecommerce: 'ecommerce', web: 'desarrollo-web', ia: 'ia-automatizacion' };
+const svc = KX.svc(svcMap[c.cat]);
+$('#h-img').src = img(c.img, 2200); $('#g-img').src = img(c.g || svc.img, 1400); $('#next').href = `caso.html?c=${nx.slug}`;
+function render() {
+  document.title = `${c.client} — ${t(L('Caso', 'Case'))} · KREXXOR TECH`;
+  $('#crumb').textContent = c.client; $('#h-client').textContent = c.client; $('#h-sector').textContent = t(c.sector);
+  $('#h-title').textContent = t(c.title); $('#h-img').alt = t(c.title);
+  $('#facts').innerHTML = [[L('Cliente', 'Client'), `${c.client} (${t(L('ficticio', 'fictitious'))})`], [L('Sector', 'Industry'), t(c.sector)], [L('Servicio', 'Service'), t(svc.name)], [L('Ubicación', 'Location'), 'Perú']]
+    .map(([k, v]) => `<div><dt>${t(k)}</dt><dd>${v}</dd></div>`).join('');
+  $('#problem').textContent = t(c.problem); $('#solution').textContent = t(c.solution);
+  $('#stack').innerHTML = `<b>Stack</b>${c.stack.join(' · ')}`; $('#tech').innerHTML = c.stack.map(x => `<span>${x}</span>`).join(''); $('#pc').style.background = `linear-gradient(160deg,${c.color},var(--purple))`;
+  $('#nums').innerHTML = c.results.map(r => `<div class="rv"><b>${r[0]}</b><span>${t(r[1])}</span></div>`).join('');
+  $('#app').innerHTML = `<div class="top"><span>9:41</span><span>${c.client}</span></div><h5>${t(L('Hola, equipo', 'Hi, team'))}</h5>
+    <div class="hero-c" style="background:${c.color}">${t(c.results[0][1])}<b>${c.results[0][0]}</b></div>
+    ${c.results.slice(1).map(r => `<div class="row">${t(r[1])}<i>${r[0]}</i></div>`).join('')}
+    <div class="row">${t(L('Progreso del mes', 'Monthly progress'))}<i>78%</i></div><div class="bar"><i style="width:78%"></i></div>`;
+  $('#next b').textContent = nx.client;
+  KX.refresh();
+}
+KX.onLang(render);
+})();
+</script>
+</body>
+</html>

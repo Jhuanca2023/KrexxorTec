@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Servicio — KREXXOR TECH</title><meta name="description" content="Detalle de servicio de KREXXOR TECH.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Iosevka+Charon+Mono:wght@500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="services" data-hdr="solid" data-title-en="Service — KREXXOR TECH">
+<main id="main"></main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+(() => {
+const { t, L, img } = KX, $ = s => document.querySelector(s);
+const P = a => ({ es: a[0], en: a[1] });
+const slug = new URLSearchParams(location.search).get('s');
+const i = Math.max(0, KX.services.findIndex(s => s.slug === slug)), s = KX.services[i], d = KX.svcDetail[s.slug], nx = KX.services[(i + 1) % KX.services.length];
+const V = i % 3; // variante de composición
+const num = String(i + 1).padStart(2, '0');
+const quote = `contacto.html?servicio=${s.slug}`;
+const faqBase = [
+  [L('¿Cuánto cuesta?', 'How much does it cost?'), L('Depende del alcance. Tras un diagnóstico gratuito recibes una propuesta con precio por etapa y sin costos ocultos.', 'It depends on scope. After a free assessment you get a proposal priced per stage, with no hidden costs.')],
+  [L('¿Cuánto tiempo toma?', 'How long does it take?'), L('Una primera versión suele estar lista entre 4 y 12 semanas, según la complejidad. Los proyectos grandes se entregan por fases.', 'A first version is usually ready within 4 to 12 weeks, depending on complexity. Large projects ship in phases.')],
+  [L('¿Qué pasa después de la entrega?', 'What happens after delivery?'), L('Ofrecemos soporte, mantenimiento y helpdesk con tiempos de respuesta acordados.', 'We offer support, maintenance and helpdesk with agreed response times.')]];
+const stepTx = [L('Entendemos objetivos, usuarios y restricciones.', 'We understand goals, users and constraints.'), L('Definimos la solución y la validamos contigo.', 'We define the solution and validate it with you.'), L('Construimos con entregas visibles cada dos semanas.', 'We build with visible deliveries every two weeks.'), L('Lanzamos, medimos y acompañamos la mejora.', 'We launch, measure and support improvement.')];
+const crumbs = () => `<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">${t(L('Inicio', 'Home'))}</a><a href="servicios.html">${t(L('Servicios', 'Services'))}</a><span>${t(s.name)}</span></nav>`;
+const ctas = () => `<div class="cta-row"><a class="btn" href="${quote}">${t(L('Cotizar este servicio', 'Get a quote'))} ${KX.arr}</a><a class="btn btn-line" href="https://wa.me/${KX.contact.wa}" target="_blank" rel="noopener">WhatsApp</a></div>`;
+const head = (lab, h, extra = '') => `<div class="sec-head-row"><div><span class="label">${lab}</span><h2 data-lines>${h}</h2></div>${extra}</div>`;
+
+const H = [
+  () => `<section class="split-hero"><div class="ph"><img src="${img(s.img, 1600)}" alt="${t(s.name)}"></div><div class="tx">${crumbs()}<span class="label coral">${t(L('Servicio', 'Service'))} ${num} / 09</span><h1 style="margin-top:22px">${t(s.name)}</h1><p class="vprop">${t(P(d.v))}</p><p class="lead">${t(s.lead)}</p>${ctas()}</div></section>`,
+  () => `<section class="svh-blob"><div class="wrap g12"><div class="tx">${crumbs()}<span class="label coral">${t(L('Servicio', 'Service'))} ${num} / 09</span><h1 data-lines>${t(s.name)}</h1><p class="vprop">${t(P(d.v))}</p><p class="lead">${t(s.lead)}</p>${ctas()}</div>
+    <div class="media rv"><div class="shape blob morph s1"><img src="${img(s.img, 1200)}" alt="${t(s.name)}"></div><span class="torus s2t" aria-hidden="true"></span><span class="orb"></span><div class="float-card"><b>${s.stack[0]}</b>${s.stack.slice(1, 3).join(' · ')}</div></div></div></section>`,
+  () => `<section class="svh-pano"><div class="wrap"><div class="top"><div>${crumbs()}<span class="label coral">${t(L('Servicio', 'Service'))} ${num} / 09</span><h1 data-lines>${t(s.name)}</h1></div><div><p class="vprop">${t(P(d.v))}</p><p class="lead">${t(s.lead)}</p>${ctas()}</div></div>
+    <div class="pano shape rv"><img data-px=".06" src="${img(s.img, 2000)}" alt="${t(s.name)}"></div></div></section>`
+];
+const B = {
+  intro: () => `<section class="sec"><div class="wrap intro2"><div class="l"><span class="label">${t(L('Qué hacemos', 'What we do'))}</span><p class="big rv">${t(P(d.d))}</p></div>
+    <div class="r"><span class="label">${t(L('Beneficios', 'Benefits'))}</span><ul class="ben" style="margin-top:22px">${d.b.map((b, k) => `<li class="rv d${k % 3}"><i>0${k + 1}</i>${t(P(b))}</li>`).join('')}</ul></div></div></section>`,
+  probs: tone => `<section class="sec ${tone}"><div class="wrap">${head(t(L('Problemas que resolvemos', 'Problems we solve')), t(L('¿Te suena<br>familiar?', 'Sound<br>familiar?')))}
+    <div class="probs">${d.p.map((p, k) => `<div class="rv d${k}"><span class="x">×</span><p>${t(P(p))}</p></div>`).join('')}</div>
+    <p class="probs-foot rv">${t(L(`Con ${t(s.name).toLowerCase()} convertimos estos problemas en procesos simples, medibles y bajo control.`, `With ${t(s.name).toLowerCase()} we turn these problems into simple, measurable, controlled processes.`))}</p></div></section>`,
+  tech: () => `<section class="sec"><div class="wrap">${head(t(L('Tecnologías', 'Technologies')), t(L('Herramientas probadas,<br>elegidas para tu caso', 'Proven tools,<br>chosen for your case')))}<div class="tech-big rv">${s.stack.map(x => `<span>${x}</span>`).join('')}</div></div></section>`,
+  steps: tone => `<section class="sec ${tone}"><div class="wrap">${head(t(L('Proceso', 'Process')), t(L('Cómo lo<br>trabajamos', 'How we<br>work on it')), `<p class="lead rv" style="max-width:36ch">${t(L('Un solo punto de contacto y demos frecuentes de principio a fin.', 'A single point of contact and frequent demos from start to finish.'))}</p>`)}
+    <div class="steps-h">${d.st.map((x, k) => `<div class="rv d${k}" data-n="0${k + 1}"><h4>${t(P(x))}</h4><p>${t(stepTx[k])}</p></div>`).join('')}</div></div></section>`,
+  ex: tone => `<section class="sec ${tone}"><div class="wrap">${head(t(L('Del desarrollo a producción', 'From development to production')), t(L('Así se ve<br>en la práctica', 'What it looks like<br>in practice')), `<span class="demo-note rv">${t(L('Proceso y resultado', 'Process and result'))}</span>`)}
+    <div class="exs"><figure class="e1 rv">${['apps-moviles', 'ui-ux', 'helpdesk'].includes(s.slug) ? `<div class="shape round-xl" style="aspect-ratio:16/10;border-bottom-left-radius:8px"><img src="${img(d.ex[0][0], 1400)}" alt="${t(P(d.ex[0].slice(1)))}" loading="lazy"></div>` : `<div class="browser"><div class="bar"><i></i><i></i><i></i><span>demo.krexxortech.com</span></div><div class="view"><img src="${img(d.ex[0][0], 1400)}" alt="${t(P(d.ex[0].slice(1)))}" loading="lazy"></div></div>`}<figcaption><span>${t(P(d.ex[0].slice(1)))}</span><span style="color:var(--muted)">01</span></figcaption></figure>
+    <figure class="e2 rv d2"><div class="shape ${V === 1 ? 'arch' : 'blob-b'}"><img src="${img(d.ex[1][0], 900)}" alt="${t(P(d.ex[1].slice(1)))}" loading="lazy"></div><figcaption><span>${t(P(d.ex[1].slice(1)))}</span><span style="color:var(--muted)">02</span></figcaption></figure></div></div></section>`,
+  faq: () => `<section class="sec"><div class="wrap g12" style="row-gap:40px"><div style="grid-column:1/span 4"><span class="label">${t(L('Preguntas frecuentes', 'FAQ'))}</span><h2 style="font-size:var(--t-h2);margin-top:20px">${t(L('Antes de empezar', 'Before we start'))}</h2></div>
+    <div class="faq" style="grid-column:6/span 7">${[...d.q.map(q => [P([q[0], q[1]]), P([q[2], q[3]])]), ...faqBase].map((q, k) => `<details ${k ? '' : 'open'}><summary>${t(q[0])}<i class="pm"></i></summary><p class="ans">${t(q[1])}</p></details>`).join('')}</div></div></section>`,
+  cta: () => `<section class="sec" style="padding-top:0"><div class="wrap"><div class="cta-q rv"><div><span class="label" style="color:rgba(252,234,213,.7)">${t(L('Cotización', 'Quote'))}</span><h2 style="margin-top:16px">${t(L(`¿Listo para empezar tu proyecto de ${t(s.name).toLowerCase()}?`, `Ready to start your ${t(s.name).toLowerCase()} project?`))}</h2><p>${t(L('Cuéntanos tu idea y en 48 horas recibes una propuesta con alcance, plazos y presupuesto.', 'Tell us your idea and within 48 hours you get a proposal with scope, timeline and budget.'))}</p></div>
+    <div class="acts"><a class="btn" href="${quote}">${t(L('Solicitar cotización', 'Request a quote'))} ${KX.arr}</a><a class="btn btn-line" href="https://wa.me/${KX.contact.wa}" target="_blank" rel="noopener">${t(L('Escribir por WhatsApp', 'Message on WhatsApp'))}</a></div><span class="orb"></span><span class="torus"></span></div></div></section>`,
+  next: () => `<section><div class="wrap"><a class="next-link" href="servicio.html?s=${nx.slug}"><div><small>${t(L('Siguiente servicio', 'Next service'))}</small><b>${t(nx.name)}</b></div><i class="arr"></i></a></div></section>`
+};
+const ORDER = [
+  [['intro'], ['ex', 'bone'], ['probs', 'night'], ['steps', ''], ['tech'], ['faq'], ['cta'], ['next']],
+  [['probs', 'cream'], ['intro'], ['tech'], ['ex', ''], ['steps', 'night'], ['faq'], ['cta'], ['next']],
+  [['intro'], ['steps', 'bone'], ['probs', 'night'], ['ex', ''], ['tech'], ['faq'], ['cta'], ['next']]
+][V];
+function render() {
+  document.title = `${t(s.name)} — KREXXOR TECH`;
+  $('#main').innerHTML = H[V]() + ORDER.map(([k, a]) => B[k](a || '')).join('');
+  KX.splitAll && KX.splitAll();
+  KX.refresh();
+}
+KX.onLang(render);
+})();
+</script>
+</body>
+</html>

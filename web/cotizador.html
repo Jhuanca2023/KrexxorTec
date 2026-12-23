@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cotizador inteligente — KREXXOR TECH</title><meta name="description" content="Calcula un presupuesto referencial para tu web, app o sistema en minutos. KREXXOR TECH, Trujillo.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Iosevka+Charon+Mono:wght@500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="quote" data-hdr="solid" data-title-en="Smart quote — KREXXOR TECH">
+<main id="main">
+<section class="qh">
+  <div class="wrap qh-g">
+    <div class="qh-tx">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html" data-en="Home">Inicio</a><span data-en="Smart quote">Cotizador inteligente</span></nav>
+      <span class="label coral" data-en="Smart quote">Cotizador inteligente</span>
+      <h1 data-lines data-en="Know what your<br>project costs in<br><span class='em'>4 steps</span>">Conoce cuánto cuesta<br>tu proyecto en<br><span class="em">4 pasos</span></h1>
+      <p class="lead rv" data-en="Choose what you want to build, tell us about your hosting and add only the features you need. The total updates as you go.">Elige qué quieres crear, cuéntanos si ya tienes hosting y suma solo las funciones que necesitas. El total se actualiza mientras avanzas.</p>
+      <ol class="qh-steps rv d1">
+        <li><b>01</b><span data-en="Choose">Elige</span></li>
+        <li><b>02</b><span data-en="Hosting">Hosting</span></li>
+        <li><b>03</b><span data-en="Add-ons">Extras</span></li>
+        <li><b>04</b><span data-en="Send">Envía</span></li>
+      </ol>
+      <div class="row-btns rv d2"><a class="btn" href="#cotizar"><span data-en="Start my quote">Empezar a cotizar</span> <i class="arr"></i></a><span class="qh-note" data-en="No sign-up · Prices in soles (S/)">Sin registro · Precios en soles (S/)</span></div>
+    </div>
+    <div class="qh-media" aria-hidden="true">
+      <div class="shape blob morph qh-a"><img data-src="mg:ecommerce-tablet" alt=""></div>
+      <div class="shape circ qh-b"><img data-src="mg:p-hombre-laptop" alt=""></div>
+      <div class="float-card dark qh-c1"><span data-en="Online store">Tienda virtual</span><b>S/ 1,500</b></div>
+      <div class="float-card qh-c2"><span data-en="I already have hosting">Ya tengo hosting</span><b class="ok">− S/ 60</b></div>
+      <div class="float-card qh-c3"><span data-en="Payment gateway">Pasarela de pagos</span><b>+ S/ 300</b></div>
+      <span class="orb qh-o1"></span><span class="orb p qh-o2"></span><span class="torus qh-t"></span>
+    </div>
+  </div>
+</section>
+
+<div class="wrap qt" id="cotizar">
+  <div class="wz">
+    <ol class="wz-nav" id="wzNav" aria-label="Pasos del cotizador"></ol>
+    <div class="wz-bar" aria-hidden="true"><i id="wzBar"></i></div>
+    <div class="wz-stage" id="stage">
+      <section class="wz-step" data-step="1" aria-labelledby="h1s">
+        <header class="wz-h"><span>01</span><div><h2 id="h1s" data-en="What do you want to build?">¿Qué quieres crear?</h2><p data-en="Pick one option. Then you can add extra features.">Elige una opción. Luego podrás sumarle funciones adicionales.</p></div></header>
+        <div class="prods" id="prods" role="radiogroup" aria-labelledby="h1s"></div>
+      </section>
+      <section class="wz-step" data-step="2" aria-labelledby="h2s" hidden>
+        <header class="wz-h"><span>02</span><div><h2 id="h2s" data-en="Do you already have hosting and a domain?">¿Ya tienes hosting y dominio?</h2><p data-en="Hosting is where your site lives; the domain is its address (yourcompany.pe).">El hosting es donde vive tu web; el dominio es su dirección (tuempresa.pe).</p></div></header>
+        <div class="hosts" id="hosts" role="radiogroup" aria-labelledby="h2s"></div>
+      </section>
+      <section class="wz-step" data-step="3" aria-labelledby="h3s" hidden>
+        <header class="wz-h"><span>03</span><div><h2 id="h3s" data-en="Add the features you need">Suma las funciones que necesitas</h2><p id="h3p"></p></div></header>
+        <div id="extras"></div>
+      </section>
+      <section class="wz-step" data-step="4" aria-labelledby="h4s" hidden>
+        <header class="wz-h"><span>04</span><div><h2 id="h4s" data-en="Your details">Tus datos</h2><p data-en="We'll send you a formal proposal within 48 business hours.">Te enviaremos una propuesta formal en menos de 48 horas hábiles.</p></div></header>
+        <form id="qt" novalidate>
+          <div class="fgrid">
+            <label class="fld"><input name="name" placeholder=" " autocomplete="name" required minlength="3"><span class="fl" data-en="Full name *">Nombre completo *</span><span class="msg" data-en="Enter your name (min. 3 characters)">Ingresa tu nombre (mín. 3 caracteres)</span></label>
+            <label class="fld"><input name="company" placeholder=" " autocomplete="organization"><span class="fl" data-en="Company (optional)">Empresa (opcional)</span></label>
+            <label class="fld"><input name="email" type="email" placeholder=" " autocomplete="email" required><span class="fl" data-en="Email *">Correo *</span><span class="msg" data-en="Enter a valid email">Ingresa un correo válido</span></label>
+            <label class="fld"><input name="phone" type="tel" placeholder=" " autocomplete="tel" required><span class="fl" data-en="Phone / WhatsApp *">Teléfono / WhatsApp *</span><span class="msg" data-en="Enter at least 9 digits">Ingresa al menos 9 dígitos</span></label>
+            <label class="fld full"><textarea name="message" placeholder=" "></textarea><span class="fl" data-en="Tell us about your business (optional)">Cuéntanos sobre tu negocio (opcional)</span></label>
+          </div>
+          <button class="btn wz-send" type="submit"><span data-en="Send request">Enviar solicitud</span> <i class="arr"></i></button>
+        </form>
+      </section>
+    </div>
+    <p class="qt-err" id="err" role="alert"></p>
+    <div class="wz-foot">
+      <button class="btn btn-line" type="button" id="back"><span data-en="Back">Atrás</span></button>
+      <button class="btn" type="button" id="next"><span id="nextLab">Siguiente</span> <i class="arr"></i></button>
+    </div>
+  </div>
+
+  <aside class="qt-sum" id="sum" aria-live="polite">
+    <div class="qt-body">
+      <h3><b data-en="Your quote">Tu cotización</b><span id="stepLab"></span></h3>
+      <ul class="qt-lines" id="lines"></ul>
+      <div class="qt-tot">
+        <div class="total"><span data-en="Estimated total">Total estimado</span><b id="tot">S/ 0</b></div>
+      </div>
+      <p class="qt-note" data-en="Reference prices in soles (S/). The final budget depends on the scope and requirements of each project.">Precios referenciales en soles (S/). El presupuesto final depende del alcance y los requerimientos de cada proyecto.</p>
+      <div class="qt-acts">
+        <a class="btn btn-line" id="wa" href="#" target="_blank" rel="noopener"><span data-en="Quote via WhatsApp">Cotizar por WhatsApp</span></a>
+        <button class="qt-reset" type="button" id="reset" data-en="Reset quote">Reiniciar cotización</button>
+      </div>
+    </div>
+    <div class="qt-ok">
+      <div class="ic"></div>
+      <h3 style="display:block;text-align:center" data-en="Request sent!">¡Solicitud enviada!</h3>
+      <p class="qt-note" style="margin:10px 0 18px" data-en="A specialist will contact you within 48 business hours with a formal proposal.">Un especialista te contactará en menos de 48 horas hábiles con una propuesta formal.</p>
+      <button class="btn btn-line" type="button" id="again" style="color:var(--cream)"><span data-en="New quote">Nueva cotización</span></button>
+    </div>
+  </aside>
+</div>
+<div class="qt-mbar" id="mbar"><div><small data-en="Estimated total">Total estimado</small><b id="mtot">S/ 0</b></div><a class="btn btn-sm" href="#sum"><span data-en="View summary">Ver resumen</span></a></div>
+</main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+(() => {
+/* ============================================================
+   CONFIGURACIÓN EDITABLE DEL COTIZADOR
+   products: lo que el cliente quiere crear (elige uno)
+   hosting:  have = descuento si ya tiene · need = costo por año
+   extras:   for = productos donde aparece ('all' = todos)
+             qty = permite cantidad (min/max + unidad)
+   ============================================================ */
+const COT = {
+  currency: 'S/',
+  products: [
+    { id: 'landing', price: 500, img: 'mg:p-wireframe', name: ['Landing page', 'Landing page'], desc: ['Una página para campañas, lanzamientos o captar clientes.', 'One page for campaigns, launches or lead generation.'] },
+    { id: 'corporativo', price: 900, img: 'mg:p-coworkers', name: ['Web corporativa', 'Corporate website'], desc: ['Varias secciones, panel administrable y SEO técnico.', 'Several sections, admin panel and technical SEO.'] },
+    { id: 'tienda', price: 1500, img: 'mg:tienda-pedidos', name: ['Tienda virtual', 'Online store'], desc: ['Catálogo, carrito, pedidos y panel de ventas.', 'Catalog, cart, orders and sales dashboard.'] },
+    { id: 'crm', price: 2000, from: true, img: 'mg:p-sonrisa-laptop', name: ['CRM', 'CRM'], desc: ['Clientes, oportunidades y seguimiento de ventas en un solo lugar.', 'Customers, deals and sales follow-up in one place.'] },
+    { id: 'sistema', price: 2000, from: true, img: 'mg:p-medicos', name: ['Sistema a medida', 'Custom system'], desc: ['ERP, inventario, reservas o intranet según tus procesos.', 'ERP, inventory, bookings or intranet for your processes.'] },
+    { id: 'app', price: 2500, from: true, img: 'mg:p-iconos', name: ['Aplicación móvil', 'Mobile app'], desc: ['App para iOS y Android con una sola base de código.', 'iOS and Android app from a single codebase.'] }
+  ],
+  hosting: {
+    have: { price: -60, name: ['Sí, ya tengo hosting y dominio', 'Yes, I already have hosting and a domain'], desc: ['Usamos tu servidor actual y te descontamos S/ 60.', 'We use your current server and take S/ 60 off.'], line: ['Hosting propio (descuento)', 'Own hosting (discount)'] },
+    need: { price: 60, qty: { min: 1, max: 5, unit: ['año', 'year'], units: ['años', 'years'] }, name: ['No, necesito hosting y dominio', 'No, I need hosting and a domain'], desc: ['Lo configuramos por ti: dominio .com o .pe, SSL y correo. Precio por año.', 'We set it up for you: .com or .pe domain, SSL and email. Price per year.'], line: ['Hosting y dominio', 'Hosting and domain'] }
+  },
+  extras: [
+    // Tienda virtual
+    { id: 'pagos', for: ['tienda', 'crm', 'app', 'sistema'], price: 300, name: ['Pasarela de pagos', 'Payment gateway'], desc: ['Cobros con tarjeta, Yape y Plin.', 'Card, Yape and Plin payments.'] },
+    { id: 'modulo', for: ['tienda', 'crm', 'sistema'], price: 30, qty: { min: 1, max: 20, unit: ['módulo', 'module'], units: ['módulos', 'modules'] }, name: ['Módulo adicional', 'Extra module'], desc: ['Cada sección o funcionalidad extra del panel.', 'Each extra section or feature in the panel.'] },
+    { id: 'filtros', for: ['tienda'], price: 150, name: ['Filtros avanzados', 'Advanced filters'], desc: ['Por talla, color, precio, marca y más.', 'By size, color, price, brand and more.'] },
+    { id: 'delivery', for: ['tienda'], price: 190, name: ['Delivery avanzado', 'Advanced delivery'], desc: ['Calcula el costo de envío por distrito.', 'Calculates shipping cost by district.'] },
+    { id: 'cupones', for: ['tienda'], price: 120, name: ['Cupones y promociones', 'Coupons and promotions'], desc: ['Descuentos por código, fecha o cantidad.', 'Discounts by code, date or quantity.'] },
+    { id: 'inventario', for: ['tienda'], price: 250, name: ['Control de inventario', 'Inventory control'], desc: ['Stock en tiempo real y alertas de reposición.', 'Real-time stock and restock alerts.'] },
+    { id: 'reportes', for: ['tienda', 'crm', 'sistema'], price: 120, name: ['Reportes', 'Reports'], desc: ['Ventas, clientes y productos en gráficos.', 'Sales, customers and products in charts.'] },
+    { id: 'export', for: ['tienda', 'crm', 'sistema'], price: 90, name: ['Exportación a Excel y PDF', 'Excel and PDF export'], desc: ['Descarga tus datos cuando los necesites.', 'Download your data whenever you need it.'] },
+    // CRM y sistemas
+    { id: 'roles', for: ['crm', 'sistema'], price: 150, name: ['Roles y permisos', 'Roles and permissions'], desc: ['Cada usuario ve solo lo que le corresponde.', 'Each user sees only what they should.'] },
+    { id: 'waapi', for: ['crm', 'tienda', 'sistema'], price: 350, name: ['Integración con WhatsApp', 'WhatsApp integration'], desc: ['Mensajes y notificaciones automáticas.', 'Automatic messages and notifications.'] },
+    { id: 'factura', for: ['crm', 'sistema', 'tienda'], price: 400, name: ['Facturación electrónica', 'E-invoicing'], desc: ['Boletas y facturas conectadas a SUNAT.', 'Receipts and invoices connected to SUNAT.'] },
+    { id: 'importar', for: ['crm'], price: 100, name: ['Importación de contactos', 'Contact import'], desc: ['Sube tus clientes desde Excel.', 'Upload your customers from Excel.'] },
+    { id: 'recordatorios', for: ['crm', 'sistema'], price: 120, name: ['Recordatorios por correo', 'Email reminders'], desc: ['Seguimientos y citas que no se olvidan.', 'Follow-ups and appointments that are not forgotten.'] },
+    // App
+    { id: 'push', for: ['app'], price: 250, name: ['Notificaciones push', 'Push notifications'], desc: ['Avisos directos al celular de tus usuarios.', 'Alerts straight to your users\' phones.'] },
+    { id: 'social', for: ['app', 'tienda'], price: 150, name: ['Inicio de sesión con Google o Facebook', 'Sign in with Google or Facebook'], desc: ['Registro en un toque.', 'One-tap sign-up.'] },
+    { id: 'panel', for: ['app'], price: 400, name: ['Panel administrador web', 'Web admin panel'], desc: ['Gestiona contenidos y usuarios de la app.', 'Manage the app\'s content and users.'] },
+    { id: 'stores', for: ['app'], price: 200, name: ['Publicación en tiendas', 'Store publishing'], desc: ['Subida a Google Play y App Store.', 'Upload to Google Play and the App Store.'] },
+    { id: 'offline', for: ['app'], price: 300, name: ['Modo sin conexión', 'Offline mode'], desc: ['La app funciona aunque no haya internet.', 'The app works without internet.'] },
+    // Webs
+    { id: 'pagina', for: ['landing', 'corporativo', 'tienda'], price: 80, qty: { min: 1, max: 15, unit: ['página', 'page'], units: ['páginas', 'pages'] }, name: ['Página adicional', 'Extra page'], desc: ['Por ejemplo: “Nosotros”, “Servicios” o “Galería”.', 'For example: “About”, “Services” or “Gallery”.'] },
+    { id: 'blog', for: ['landing', 'corporativo', 'tienda'], price: 200, name: ['Blog', 'Blog'], desc: ['Publica noticias y artículos para posicionarte.', 'Publish news and articles to rank.'] },
+    { id: 'multi', for: ['corporativo', 'tienda', 'app'], price: 250, name: ['Versión en inglés', 'English version'], desc: ['Tu contenido en dos idiomas.', 'Your content in two languages.'] },
+    { id: 'seo', for: ['landing', 'corporativo', 'tienda'], price: 180, name: ['SEO inicial', 'Initial SEO'], desc: ['Palabras clave, Google Search Console y mapa del sitio.', 'Keywords, Google Search Console and sitemap.'] },
+    // Para todos
+    { id: 'correos', for: 'all', price: 20, qty: { min: 1, max: 30, unit: ['cuenta', 'account'], units: ['cuentas', 'accounts'] }, name: ['Correos personalizados', 'Custom email'], desc: ['Ejemplo: ventas@tuempresa.pe. Precio por cuenta.', 'E.g. sales@yourcompany.pe. Price per account.'] },
+    { id: 'wabtn', for: 'all', price: 30, name: ['Botón flotante de WhatsApp', 'Floating WhatsApp button'], desc: ['Tus clientes te escriben con un clic.', 'Customers message you in one click.'] },
+    { id: 'ads', for: 'all', price: 250, name: ['Publicidad digital', 'Digital ads'], desc: ['Configuración de campaña en Facebook, Instagram o Google.', 'Campaign setup on Facebook, Instagram or Google.'] },
+    { id: 'analytics', for: 'all', price: 60, name: ['Google Analytics y Píxel de Meta', 'Google Analytics and Meta Pixel'], desc: ['Mide visitas y conversiones.', 'Measure visits and conversions.'] },
+    { id: 'mant', for: 'all', price: 150, qty: { min: 1, max: 12, unit: ['mes', 'month'], units: ['meses', 'months'] }, name: ['Mantenimiento mensual', 'Monthly maintenance'], desc: ['Actualizaciones, copias de respaldo y soporte.', 'Updates, backups and support.'] }
+  ]
+};
+
+const { t, L, img } = KX, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const P = a => ({ es: a[0], en: a[1] });
+const money = n => `${n < 0 ? '− ' : ''}${COT.currency} ${Math.abs(n).toLocaleString('en-US')}`;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const S = { step: 1, product: null, host: null, hostQty: 1, extras: new Map() };
+const STEPS = [L('Qué crear', 'Build'), L('Hosting', 'Hosting'), L('Extras', 'Add-ons'), L('Tus datos', 'Details')];
+const form = $('#qt'), sum = $('#sum');
+document.querySelectorAll('img[data-src]').forEach(i => i.src = img(i.dataset.src, 1600));
+
+const unitOf = (q, n) => t(P(n === 1 ? q.unit : q.units));
+const stepper = (key, q, n) => `<span class="qty" data-key="${key}">${t(L('Cantidad', 'Quantity'))}<span class="stepper"><button type="button" data-d="-1" aria-label="${t(L('Disminuir', 'Decrease'))}" ${n <= q.min ? 'disabled' : ''}>−</button><output>${n}</output><button type="button" data-d="1" aria-label="${t(L('Aumentar', 'Increase'))}" ${n >= q.max ? 'disabled' : ''}>+</button></span>${unitOf(q, n)}</span>`;
+const product = () => COT.products.find(p => p.id === S.product);
+const extrasFor = id => COT.extras.filter(x => x.for === 'all' || x.for.includes(id));
+
+/* ---------- Render de cada paso ---------- */
+function renderNav() {
+  $('#wzNav').innerHTML = STEPS.map((s, i) => { const n = i + 1, done = n < S.step, can = n <= maxStep();
+    return `<li class="${n === S.step ? 'on' : ''} ${done ? 'done' : ''}"><button type="button" data-go="${n}" ${can ? '' : 'disabled'} ${n === S.step ? 'aria-current="step"' : ''}><b>${done ? '' : '0' + n}</b><span>${t(s)}</span></button></li>`; }).join('');
+  $('#wzBar').style.transform = `scaleX(${(S.step - 1) / 3})`;
+  $('#back').hidden = S.step === 1;
+  $('#next').hidden = S.step === 4;
+  $('#nextLab').textContent = S.step === 3 ? (S.extras.size ? t(L('Continuar', 'Continue')) : t(L('Continuar sin extras', 'Continue without add-ons'))) : t(L('Siguiente', 'Next'));
+  $('#stepLab').textContent = `${t(L('Paso', 'Step'))} ${S.step}/4`;
+}
+function renderProducts() {
+  $('#prods').innerHTML = COT.products.map((p, i) => `<label class="prod ${S.product === p.id ? 'on' : ''}" style="--i:${i}">
+    <input type="radio" name="product" value="${p.id}" ${S.product === p.id ? 'checked' : ''}>
+    <span class="ph"><img src="${img(p.img, 700)}" alt="" loading="lazy"></span>
+    <span class="tx"><b>${t(P(p.name))}</b><span class="d">${t(P(p.desc))}</span>
+    <span class="pr">${p.from ? `<small>${t(L('desde', 'from'))}</small>` : ''}${money(p.price)}</span></span>
+    <span class="tick" aria-hidden="true"></span></label>`).join('');
+}
+function renderHosts() {
+  const h = COT.hosting;
+  $('#hosts').innerHTML = ['have', 'need'].map((k, i) => { const o = h[k], on = S.host === k;
+    return `<label class="host ${k} ${on ? 'on' : ''}" style="--i:${i}"><input type="radio" name="host" value="${k}" ${on ? 'checked' : ''}>
+      <span class="ico" aria-hidden="true">${k === 'have' ? '<i class="srv"></i><i class="srv"></i><i class="chk"></i>' : '<i class="srv"></i><i class="srv"></i><i class="plus"></i>'}</span>
+      <span class="tx"><b>${t(P(o.name))}</b><span class="d">${t(P(o.desc))}</span></span>
+      <span class="pr ${o.price < 0 ? 'neg' : ''}">${o.price < 0 ? money(o.price) : `+ ${money(o.price)}<small>/ ${t(P(o.qty.unit))}</small>`}</span>
+      ${o.qty && on ? stepper('host', o.qty, S.hostQty) : ''}</label>`; }).join('');
+}
+function extraHTML(x) {
+  const on = S.extras.has(x.id), n = S.extras.get(x.id) || (x.qty ? x.qty.min : 1);
+  return `<label class="qi ${on ? 'on' : ''}" data-id="${x.id}"><input type="checkbox" ${on ? 'checked' : ''}>
+    <span><b>${t(P(x.name))}</b><span class="d">${t(P(x.desc))}</span></span>
+    <span class="pr">+ ${money(x.price)}${x.qty ? `<small>/ ${t(P(x.qty.unit))}</small>` : ''}</span>
+    ${x.qty && on ? stepper(x.id, x.qty, n) : ''}</label>`;
+}
+function renderExtras() {
+  const p = product(); if (!p) return; const pn = t(P(p.name)), low = pn === pn.toUpperCase() ? pn : pn.toLowerCase();
+  $('#h3p').textContent = t(L(`Opciones pensadas para tu ${low}. Todas son opcionales.`, `Options designed for your ${low}. All are optional.`));
+  const list = extrasFor(p.id), own = list.filter(x => x.for !== 'all'), all = list.filter(x => x.for === 'all');
+  $('#extras').innerHTML = `<div class="qt-cat"><header><span>A</span><h3>${t(L('Recomendado para', 'Recommended for'))} ${t(P(p.name))}</h3></header><div class="qt-items">${own.map(extraHTML).join('')}</div></div>
+    <div class="qt-cat"><header><span>B</span><h3>${t(L('Para cualquier proyecto', 'For any project'))}</h3></header><div class="qt-items">${all.map(extraHTML).join('')}</div></div>`;
+}
+
+/* ---------- Cálculo y resumen ---------- */
+function calc() {
+  const lines = [], p = product();
+  if (p) lines.push({ name: t(P(p.name)), sub: p.from ? t(L('Precio desde', 'Starting price')) : '', total: p.price, kind: 'p' });
+  if (S.host) { const o = COT.hosting[S.host], q = o.qty ? S.hostQty : 1;
+    lines.push({ name: t(P(o.line)), sub: o.qty ? `${q} ${unitOf(o.qty, q)} × ${money(o.price)}` : '', total: o.price * q, kind: o.price < 0 ? 'neg' : 'h' }); }
+  if (p) extrasFor(p.id).filter(x => S.extras.has(x.id)).forEach(x => { const q = S.extras.get(x.id);
+    lines.push({ name: t(P(x.name)), sub: x.qty ? `${q} ${unitOf(x.qty, q)} × ${money(x.price)}` : '', total: x.price * q, kind: 'x' }); });
+  return { lines, total: Math.max(0, lines.reduce((a, l) => a + l.total, 0)) };
+}
+let shown = 0;
+function animateTotal(to) {
+  const from = shown; shown = to;
+  if (reduce) { $('#tot').textContent = $('#mtot').textContent = money(to); return; }
+  const t0 = performance.now(), d = 600;
+  const f = now => { const k = Math.min(1, (now - t0) / d), e = 1 - Math.pow(1 - k, 3), v = Math.round(from + (to - from) * e);
+    $('#tot').textContent = $('#mtot').textContent = money(v); if (k < 1) requestAnimationFrame(f); };
+  requestAnimationFrame(f);
+  $('#tot').classList.remove('bump'); void $('#tot').offsetWidth; $('#tot').classList.add('bump');
+}
+function update() {
+  const c = calc();
+  $('#lines').innerHTML = c.lines.length ? c.lines.map(l => `<li class="${l.kind}"><span>${l.name}${l.sub ? `<small>${l.sub}</small>` : ''}</span><b>${l.kind === 'neg' ? money(l.total) : (l.kind === 'p' ? '' : '+ ') + money(l.total)}</b></li>`).join('')
+    : `<li class="empty">${t(L('Elige qué quieres crear para ver tu presupuesto.', 'Choose what you want to build to see your budget.'))}</li>`;
+  animateTotal(c.total);
+  const msg = c.lines.length ? [t(L('Hola KREXXOR TECH, quiero cotizar:', 'Hi KREXXOR TECH, I would like a quote for:')), ...c.lines.map(l => `• ${l.name}${l.sub ? ` (${l.sub})` : ''}: ${l.kind === 'neg' ? money(l.total) : money(l.total)}`), `${t(L('Total estimado', 'Estimated total'))}: ${money(c.total)}`].join('\n') : '';
+  $('#wa').href = `https://wa.me/${KX.contact.wa}?text=${encodeURIComponent(msg)}`;
+  $('#wa').setAttribute('aria-disabled', !S.product);
+  renderNav();
+}
+
+/* ---------- Navegación entre pasos con entrada y salida ---------- */
+const maxStep = () => !S.product ? 1 : !S.host ? 2 : 4;
+function canNext() {
+  if (S.step === 1 && !S.product) return t(L('Elige qué quieres crear para continuar.', 'Choose what you want to build to continue.'));
+  if (S.step === 2 && !S.host) return t(L('Cuéntanos si ya tienes hosting para continuar.', 'Tell us about your hosting to continue.'));
+  return '';
+}
+function go(n) {
+  if (n === S.step) return;
+  const dir = n > S.step ? 1 : -1, out = $(`.wz-step[data-step="${S.step}"]`), inn = $(`.wz-step[data-step="${n}"]`);
+  $('#err').classList.remove('on');
+  S.step = n; if (n === 3) renderExtras();
+  const stage = $('#stage');
+  if (reduce) { out.hidden = true; inn.hidden = false; }
+  else {
+    stage.style.height = out.offsetHeight + 'px';
+    out.style.setProperty('--dir', dir); out.classList.add('leaving');
+    setTimeout(() => { out.hidden = true; out.classList.remove('leaving'); inn.hidden = false; inn.style.setProperty('--dir', dir); inn.classList.add('entering');
+      stage.style.height = inn.offsetHeight + 'px';
+      setTimeout(() => { inn.classList.remove('entering'); stage.style.height = ''; }, 650); }, 320);
+  }
+  update();
+  const top = $('#cotizar').getBoundingClientRect().top + scrollY - 100;
+  if (scrollY > top + 40) scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+  setTimeout(() => inn.querySelector('h2')?.focus({ preventScroll: true }), 400);
+}
+$$('.wz-step h2').forEach(h => h.tabIndex = -1);
+$('#next').addEventListener('click', () => { const m = canNext(); if (m) return showErr(m); go(S.step + 1); });
+$('#back').addEventListener('click', () => go(S.step - 1));
+$('#wzNav').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b && !b.disabled) go(+b.dataset.go); });
+
+/* ---------- Interacciones ---------- */
+$('#prods').addEventListener('change', e => {
+  if (e.target.name !== 'product') return;
+  if (S.product !== e.target.value) S.extras.clear();
+  S.product = e.target.value; renderProducts(); update();
+  $(`.prod input[value="${S.product}"]`).focus();
+  setTimeout(() => S.step === 1 && go(2), reduce ? 0 : 450);
+});
+$('#hosts').addEventListener('change', e => { if (e.target.name !== 'host') return; S.host = e.target.value; renderHosts(); update(); $(`.host input[value="${S.host}"]`).focus(); });
+$('#extras').addEventListener('change', e => {
+  const qi = e.target.closest('.qi'); if (!qi || e.target.type !== 'checkbox') return;
+  const x = COT.extras.find(i => i.id === qi.dataset.id);
+  e.target.checked ? S.extras.set(x.id, x.qty ? x.qty.min : 1) : S.extras.delete(x.id);
+  const tmp = document.createElement('div'); tmp.innerHTML = extraHTML(x); qi.replaceWith(tmp.firstElementChild);
+  $(`.qi[data-id="${x.id}"] input`).focus(); update();
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('.stepper button'); if (!b) return; e.preventDefault();
+  const key = b.closest('.qty').dataset.key, d = +b.dataset.d;
+  if (key === 'host') { const q = COT.hosting.need.qty; S.hostQty = Math.min(q.max, Math.max(q.min, S.hostQty + d)); renderHosts(); }
+  else { const x = COT.extras.find(i => i.id === key); S.extras.set(key, Math.min(x.qty.max, Math.max(x.qty.min, S.extras.get(key) + d)));
+    const qi = $(`.qi[data-id="${key}"]`), tmp = document.createElement('div'); tmp.innerHTML = extraHTML(x); qi.replaceWith(tmp.firstElementChild); }
+  $(`.qty[data-key="${key}"] button[data-d="${d}"]`)?.focus(); update();
+});
+$('#wa').addEventListener('click', e => { if (!S.product) { e.preventDefault(); showErr(t(L('Elige primero qué quieres crear.', 'First choose what you want to build.'))); } });
+function showErr(m) { const el = $('#err'); el.textContent = m; el.classList.add('on'); }
+function reset() { Object.assign(S, { product: null, host: null, hostQty: 1 }); S.extras.clear(); form.reset(); $$('.fld').forEach(f => f.classList.remove('err', 'okk')); renderProducts(); renderHosts(); $$('.wz-step').forEach(s => s.hidden = s.dataset.step !== '1'); S.step = 1; update(); }
+$('#reset').addEventListener('click', reset);
+$('#again').addEventListener('click', () => { sum.classList.remove('sent'); reset(); $('#cotizar').scrollIntoView({ behavior: 'smooth' }); });
+
+const rules = { name: v => v.trim().length >= 3, email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()), phone: v => v.replace(/\D/g, '').length >= 9 };
+function check(inp) { const r = rules[inp.name]; if (!r) return true; const ok = r(inp.value); inp.closest('.fld').classList.toggle('err', !ok); inp.closest('.fld').classList.toggle('okk', ok); return ok; }
+form.addEventListener('input', e => { if (e.target.closest('.fld.err')) check(e.target); });
+form.addEventListener('focusout', e => { if (rules[e.target.name] && e.target.value) check(e.target); });
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  if (!S.product || !S.host) { showErr(t(L('Completa los pasos 1 y 2 antes de enviar.', 'Complete steps 1 and 2 before sending.'))); return; }
+  const ok = ['name', 'email', 'phone'].map(n => check(form[n])).every(Boolean);
+  if (!ok) { showErr(t(L('Completa tus datos para enviar la solicitud.', 'Complete your details to send the request.'))); form.querySelector('.fld.err input').focus(); return; }
+  $('#err').classList.remove('on'); sum.classList.add('sent'); sum.scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+
+const mbar = $('#mbar');
+new IntersectionObserver(([en]) => mbar.classList.toggle('hide', en.isIntersecting)).observe(sum);
+
+KX.onLang(() => { renderProducts(); renderHosts(); if (S.step === 3) renderExtras(); update(); });
+})();
+</script>
+</body>
+</html>

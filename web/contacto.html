@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contacto — KREXXOR TECH</title><meta name="description" content="Cotiza tu proyecto de software con KREXXOR TECH en Trujillo, Perú. Respuesta en 48 horas.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Iosevka+Charon+Mono:wght@500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="contact" data-hdr="solid" data-title-en="Contact — KREXXOR TECH">
+<main id="main" class="ct">
+<aside class="ct-side on-photo">
+  <img src="" data-src="photo-1611432579699-484f7990b127" alt="Profesional sonriendo en una oficina luminosa">
+  <div class="in">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html" data-en="Home">Inicio</a><span data-en="Contact">Contacto</span></nav>
+    <h1 data-en="Let's talk<br>about your idea">Hablemos<br>de tu idea</h1>
+    <p class="lead" data-en="Tell us what you need and within 48 hours you'll have a proposal with scope, timeline and budget.">Cuéntanos qué necesitas y en 48 horas tendrás una propuesta con alcance, plazos y presupuesto.</p>
+    <div class="ct-list" id="clist"></div>
+    <div class="ct-soc" id="soc"></div>
+  </div>
+</aside>
+
+<section class="ct-form">
+  <span class="label coral" id="f-kicker" data-en="Quote request">Solicitud de cotización</span>
+  <h2 data-en="Tell us about your project">Cuéntanos sobre tu proyecto</h2>
+  <p class="muted" data-en="Fields marked with * are required.">Los campos con * son obligatorios.</p>
+  <div class="steps-bar" aria-hidden="true"><i class="on" id="p1"></i><i id="p2"></i><i id="p3"></i></div>
+
+  <form id="quote" novalidate>
+    <div class="fgrid">
+      <label class="fld"><input name="name" placeholder=" " autocomplete="name" required minlength="3"><span class="fl" data-en="Full name *">Nombre completo *</span><span class="msg" data-en="Enter your name">Ingresa tu nombre</span></label>
+      <label class="fld"><input name="company" placeholder=" " autocomplete="organization"><span class="fl" data-en="Company (optional)">Empresa (opcional)</span></label>
+      <label class="fld"><input name="email" type="email" placeholder=" " autocomplete="email" required><span class="fl" data-en="Email *">Correo *</span><span class="msg" data-en="Enter a valid email">Ingresa un correo válido</span></label>
+      <label class="fld"><input name="phone" type="tel" placeholder=" " autocomplete="tel" inputmode="tel" required><span class="fl" data-en="Phone / WhatsApp *">Teléfono / WhatsApp *</span><span class="msg" data-en="Enter a valid phone (9+ digits)">Ingresa un teléfono válido (9+ dígitos)</span></label>
+
+      <fieldset class="fs full" id="fs-svc"><legend data-en="What do you need? (one or more) *">¿Qué necesitas? (uno o más) *</legend><div class="chips" id="svcOpts"></div><span class="msg" data-en="Choose at least one option">Elige al menos una opción</span></fieldset>
+
+      <label class="fld"><select name="timeline"><option data-en="As soon as possible">Lo antes posible</option><option data-en="In 1–3 months">En 1 a 3 meses</option><option data-en="In 3–6 months">En 3 a 6 meses</option><option data-en="I'm just exploring">Solo estoy explorando</option></select><span class="fl" data-en="When do you want to start?">¿Cuándo quieres empezar?</span></label>
+      <label class="fld"><select name="source"><option>Google</option><option>Facebook</option><option>Instagram</option><option>LinkedIn</option><option>TikTok</option><option data-en="Referral">Recomendación</option></select><span class="fl" data-en="How did you find us?">¿Cómo nos conociste?</span></label>
+
+      <label class="fld full"><textarea name="message" placeholder=" " required minlength="20"></textarea><span class="fl" data-en="Tell us about your project *">Cuéntanos sobre tu proyecto *</span><span class="msg" data-en="Write at least 20 characters">Escribe al menos 20 caracteres</span></label>
+      <p class="full muted" style="font-size:.82rem;margin-top:-4px" data-en="E.g. “We want an app for customers to book appointments and pay online.”">Ej.: “Queremos una app para que nuestros clientes reserven citas y paguen en línea.”</p>
+
+      <div class="full"><label class="check"><input type="checkbox" name="privacy" required><span data-en="I accept the privacy policy and agree to be contacted about my request. *">Acepto la política de privacidad y autorizo ser contactado sobre mi solicitud. *</span></label></div>
+    </div>
+    <div class="form-end">
+      <button class="btn" id="send" type="submit"><span data-en="Send request">Enviar solicitud</span> <i class="arr"></i></button>
+      <span class="muted" style="font-size:.86rem" data-en="Reply in under 48 business hours.">Respuesta en menos de 48 horas hábiles.</span>
+    </div>
+  </form>
+
+  <div class="success" id="ok" role="status" tabindex="-1">
+    <span class="label coral" data-en="Request sent">Solicitud enviada</span>
+    <h2 data-en="Thank you! We received your request.">¡Gracias! Recibimos tu solicitud.</h2>
+    <p class="lead" data-en="A specialist will contact you within 48 business hours. If it's urgent, write to us on WhatsApp.">Un especialista te contactará en menos de 48 horas hábiles. Si es urgente, escríbenos por WhatsApp.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:34px"><a class="btn" href="https://wa.me/51987654321" target="_blank" rel="noopener">WhatsApp <i class="arr"></i></a><a class="btn btn-line" href="casos.html" data-en="See case studies">Ver casos de éxito</a></div>
+  </div>
+</section>
+</main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+(() => {
+const { t, L, img } = KX, c = KX.contact, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+$$('img[data-src]').forEach(i => i.src = img(i.dataset.src, 1400));
+const qs = new URLSearchParams(location.search), pre = qs.get('servicio'), tipo = qs.get('tipo');
+const selected = new Set(pre ? [pre] : tipo === 'diagnostico' ? ['diagnostico'] : []);
+const form = $('#quote');
+function render() {
+  $('#clist').innerHTML = [['WhatsApp', c.phone, `https://wa.me/${c.wa}`], [t(L('Correo', 'Email')), c.email, `mailto:${c.email}`], [t(L('Oficina', 'Office')), c.city, 'https://maps.google.com/?q=Trujillo,Peru'], [t(L('Horario', 'Hours')), t(L('Lun–Vie 9:00–18:00 · Soporte 24/7', 'Mon–Fri 9am–6pm · 24/7 support')), null]]
+    .map(([k, v, h]) => h ? `<a href="${h}" ${h.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}><small>${k}</small><b>${v}</b></a>` : `<a><small>${k}</small><b>${v}</b></a>`).join('');
+  $('#soc').innerHTML = KX.socials.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('');
+  const opts = KX.services.map(s => [s.slug, t(s.name)]).concat([['diagnostico', t(L('Diagnóstico gratuito', 'Free assessment'))]]);
+  $('#svcOpts').innerHTML = opts.map(([k, n]) => `<label class="chip"><input type="checkbox" name="services" value="${k}" ${selected.has(k) ? 'checked' : ''}><span>${n}</span></label>`).join('');
+  $$('#svcOpts input').forEach(i => i.addEventListener('change', () => { i.checked ? selected.add(i.value) : selected.delete(i.value); if (form.dataset.tried) $('#fs-svc').classList.toggle('err', !selected.size); progress(); }));
+  if (tipo === 'diagnostico') $('#f-kicker').textContent = t(L('Diagnóstico gratuito · 30 min', 'Free assessment · 30 min'));
+  KX.refresh();
+}
+const wrapOf = el => el.closest('.fld') || el.closest('.check');
+function check(el) {
+  let ok = el.checkValidity();
+  if (el.type === 'email') ok = ok && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value);
+  if (el.type === 'tel') ok = ok && el.value.replace(/\D/g, '').length >= 9;
+  const w = wrapOf(el); w.classList.toggle('err', !ok); if (w.classList.contains('fld')) w.classList.toggle('okk', ok && el.value !== '');
+  return ok;
+}
+function progress() {
+  const req = $$('#quote [required]');
+  const done = req.filter(e => e.type === 'checkbox' ? e.checked : e.value.trim()).length + (selected.size ? 1 : 0);
+  const p = done / (req.length + 1);
+  $('#p2').classList.toggle('on', p >= .4); $('#p3').classList.toggle('on', p >= 1);
+}
+form.addEventListener('input', e => { progress(); if (wrapOf(e.target)?.classList.contains('err')) check(e.target); });
+form.addEventListener('change', progress);
+$$('#quote [required]').forEach(el => el.addEventListener('blur', () => { if (el.value && el.type !== 'checkbox') check(el); }));
+form.addEventListener('submit', e => {
+  e.preventDefault(); form.dataset.tried = 1;
+  let ok = $$('#quote [required]').map(check).every(Boolean);
+  $('#fs-svc').classList.toggle('err', !selected.size); ok = ok && selected.size > 0;
+  if (!ok) { form.querySelector('.err input, .err textarea')?.focus(); return; }
+  const b = $('#send'); b.disabled = true; b.classList.add('is-disabled'); b.firstElementChild.textContent = t(L('Enviando…', 'Sending…'));
+  setTimeout(() => { form.style.display = 'none'; $('#ok').classList.add('on'); $$('.steps-bar i').forEach(i => i.classList.add('on')); $('#ok').focus({ preventScroll: true }); scrollTo({ top: $('.ct-form').getBoundingClientRect().top + scrollY, behavior: 'smooth' }); }, 900);
+});
+KX.onLang(render);
+progress();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soluciones — KREXXOR TECH</title><meta name="description" content="Transformación digital, automatización, plataformas, integraciones y sistemas de gestión.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Iosevka+Charon+Mono:wght@500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="solutions" data-hdr="over" data-title-en="Solutions — KREXXOR TECH">
+<main id="main">
+<section class="so-hero on-photo">
+  <img data-px=".12" data-src="photo-1600275669439-14e40452d20b" alt="Profesional caminando por una oficina luminosa">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html" data-en="Home">Inicio</a><span data-en="Solutions">Soluciones</span></nav>
+    <div class="g12">
+      <h1 data-lines data-en="Technology that<br>solves the way<br>you work">Tecnología que<br>resuelve cómo<br>trabajas hoy</h1>
+      <p class="lead rv d2" data-en="We don't start with a product catalog. We start with the problem: lost time, scattered data, disconnected systems.">No empezamos por un catálogo de productos. Empezamos por el problema: tiempo perdido, datos dispersos, sistemas desconectados.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap story">
+    <div class="story-media" id="media"><span class="cap" id="cap">01</span></div>
+    <div class="story-steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="sec bone">
+  <div class="wrap">
+    <div class="sec-head-row"><div><span class="label" data-en="The change">El cambio</span><h2 data-lines data-en="Before and after<br>working with us">Antes y después<br>de trabajar juntos</h2></div></div>
+    <div class="vs">
+      <div class="before rv"><span class="label" data-en="Before">Antes</span><h3 data-en="Operating by memory">Operar de memoria</h3><ul id="before"></ul></div>
+      <div class="after rv d2"><span class="label coral" data-en="After">Después</span><h3 data-en="Operating with data">Operar con datos</h3><ul id="after"></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec night">
+  <div class="wrap">
+    <div class="sec-head-row"><div><span class="label" data-en="Industries">Industrias</span><h2 data-lines data-en="Sectors we know<br>from the inside">Sectores que conocemos<br>desde adentro</h2></div>
+      <p class="lead rv" style="max-width:36ch" data-en="Northern Peru's economy is diverse. So is our experience.">La economía del norte del Perú es diversa. Nuestra experiencia también.</p></div>
+    <div class="inds" id="inds"></div>
+  </div>
+</section>
+
+<section class="band on-photo">
+  <img data-px=".1" data-src="mg:p-ceo" alt="" loading="lazy">
+  <div class="wrap">
+    <span class="label" style="color:#fff" data-en="30 minutes · free">30 minutos · sin costo</span>
+    <h2 data-lines data-en="Let's find your<br>first quick win">Encontremos tu<br>primera victoria rápida</h2>
+    <div class="row"><a class="btn" href="contacto.html?tipo=diagnostico"><span data-en="Book assessment">Agendar diagnóstico</span> <i class="arr"></i></a></div>
+  </div>
+</section>
+</main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+(() => {
+const { t, L, img } = KX, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+$$('img[data-src]').forEach(i => i.src = img(i.dataset.src, 2000));
+$('#media').insertAdjacentHTML('afterbegin', KX.solutions.map((s, i) => `<img src="${img(s.img, 1400)}" alt="" class="${i ? '' : 'on'}" ${i ? 'loading="lazy"' : ''}>`).join(''));
+const before = L(['Reportes armados a mano cada fin de mes', 'Información repartida en hojas de cálculo', 'Procesos que dependen de una sola persona', 'Clientes que esperan respuestas por teléfono'], ['Reports built by hand every month-end', 'Information scattered across spreadsheets', 'Processes that depend on a single person', 'Customers waiting for answers on the phone']);
+const after = L(['Indicadores en tiempo real, en un solo panel', 'Una fuente de verdad para toda la empresa', 'Flujos documentados y automatizados', 'Autoservicio 24/7 en web y móvil'], ['Real-time KPIs in one dashboard', 'One source of truth for the whole company', 'Documented, automated workflows', '24/7 self-service on web and mobile']);
+const inds = L(['Agroindustria', 'Salud', 'Educación', 'Retail', 'Logística', 'Finanzas'], ['Agribusiness', 'Healthcare', 'Education', 'Retail', 'Logistics', 'Finance']);
+let io;
+function render() {
+  $('#steps').innerHTML = KX.solutions.map((s, i) => `<article class="st-step ${i ? '' : 'on'}" id="${s.slug}" data-i="${i}">
+    <div class="m-ph mask"><img src="${img(s.img, 900)}" alt="" loading="lazy"></div>
+    <span class="label coral">${String(i + 1).padStart(2, '0')} / 06</span>
+    <h2>${t(s.name)}</h2><p class="lead">${t(s.short)}</p>
+    <ul class="ticks">${t(s.points).map(p => `<li>${p}</li>`).join('')}</ul>
+    <a class="ulink" href="contacto.html?tipo=diagnostico">${t(L('Conversemos sobre esto', "Let's talk about this"))} ${KX.arr}</a></article>`).join('');
+  $('#before').innerHTML = t(before).map(x => `<li>${x}</li>`).join('');
+  $('#after').innerHTML = t(after).map(x => `<li>${x}</li>`).join('');
+  $('#inds').innerHTML = t(inds).map(x => `<div>${x}</div>`).join('');
+  io?.disconnect();
+  io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const i = +e.target.dataset.i;
+    $$('.st-step').forEach((s, j) => s.classList.toggle('on', j === i)); $$('#media img').forEach((m, j) => m.classList.toggle('on', j === i)); $('#cap').textContent = String(i + 1).padStart(2, '0'); }), { rootMargin: '-45% 0px -45% 0px' });
+  $$('.st-step').forEach(s => io.observe(s));
+  KX.refresh();
+}
+KX.onLang(render);
+if (location.hash) setTimeout(() => document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: 'center' }), 250);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casos de éxito — KREXXOR TECH</title><meta name="description" content="Casos demostrativos de proyectos de software, web, móviles e IA.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Iosevka+Charon+Mono:wght@500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="cases" data-hdr="solid" data-title-en="Case studies — KREXXOR TECH">
+<main id="main">
+<section class="cs-hero">
+  <div class="wrap g12">
+    <div class="tx">
+      <nav class="crumbs rv" aria-label="Breadcrumb"><a href="index.html" data-en="Home">Inicio</a><span data-en="Case studies">Casos de éxito</span></nav>
+      <span class="label coral" data-en="Case studies">Casos de éxito</span>
+      <h1 data-lines data-en="Ideas that became<br>digital <span class='em'>products</span>">Ideas que se volvieron<br>productos <span class="em">digitales</span></h1>
+      <p class="lead rv" data-en="A selection of projects showing how we approach each challenge: research, design, build and measurement.">Una selección de proyectos que muestra cómo abordamos cada reto: investigación, diseño, construcción y medición.</p>
+      <p class="rv d1" style="margin-top:22px"><span class="demo-note" data-en="Demonstration cases · fictitious clients and figures">Casos demostrativos · clientes y cifras ficticias</span></p>
+    </div>
+    <div class="cs-col rv d2" id="hcol"></div>
+  </div>
+</section>
+<div class="cs-bar"><div class="wrap"><div class="filters" role="group" aria-label="Filtrar por categoría" id="filters"></div></div></div>
+<section style="padding-bottom:var(--section)">
+  <div class="wrap">
+    <div id="feat" aria-live="polite"></div>
+    <div class="cs-grid" id="grid"></div>
+  </div>
+</section>
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="cta-q rv"><div><span class="label" style="color:rgba(252,234,213,.7)" data-en="Your project">Tu proyecto</span><h2 style="margin-top:16px" data-en="Could your company be the next case?">¿Tu empresa puede ser el próximo caso?</h2><p data-en="Tell us your challenge and we'll design the solution with you.">Cuéntanos tu reto y diseñamos la solución contigo.</p></div>
+  <div class="acts"><a class="btn" href="contacto.html"><span data-en="Start a project">Iniciar un proyecto</span> <i class="arr"></i></a><a class="btn btn-line" href="contacto.html?tipo=diagnostico"><span data-en="Free assessment">Diagnóstico gratuito</span></a></div><span class="orb"></span><span class="torus"></span></div></div></section>
+</main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+(() => {
+const { t, L, img } = KX, $ = s => document.querySelector(s);
+let cat = new URLSearchParams(location.search).get('cat') || 'all';
+if (!KX.caseCats.some(c => c[0] === cat)) cat = 'all';
+const app = c => `<div class="device"><div class="scr"><span class="notch"></span><div class="app"><div class="top"><span>9:41</span><span>${c.client}</span></div><h5>${t(L('Resumen', 'Overview'))}</h5>
+  <div class="hero-c" style="background:${c.color}">${t(c.results[0][1])}<b>${c.results[0][0]}</b></div>${c.results.slice(1).map(r => `<div class="row">${t(r[1])}<i>${r[0]}</i></div>`).join('')}<div class="bar"><i style="width:72%"></i></div></div></div></div>`;
+const browser = (c, w) => `<div class="browser"><div class="bar"><i></i><i></i><i></i><span>${c.client.toLowerCase().replace(/\s/g, '')}.demo</span></div><div class="view"><img src="${img(c.img, w)}" alt="" loading="lazy"></div></div>`;
+const meta = c => `<div class="meta-row"><span>${c.client} · ${t(L('ficticio', 'fictitious'))}</span><span>${t(c.sector)}</span></div>`;
+function feat(c) {
+  return `<article class="cs-feat rv" style="--cc:${c.color}"><div><span class="label">${t(L('Caso destacado', 'Featured case'))}</span><h2>${t(c.title)}</h2>${meta(c)}<p style="margin-top:16px">${t(c.problem)}</p>
+    <div class="res">${c.results.map(r => `<div><b>${r[0]}</b><span>${t(r[1])}</span></div>`).join('')}</div>
+    <a class="btn" href="caso.html?c=${c.slug}">${t(L('Ver caso completo', 'View full case'))} ${KX.arr}</a></div>
+    <div class="media">${browser(c, 1400)}${app(c)}</div></article>`;
+}
+function item(c, k) {
+  const v = k % 4;
+  const media = [
+    `<div class="shape blob-b"><img src="${img(c.img, 1200)}" alt="${t(c.title)}" loading="lazy"></div><div class="float-card"><b>${c.results[0][0]}</b>${t(c.results[0][1])}</div>`,
+    `<div class="panel-c" style="background:linear-gradient(160deg,${c.color},var(--purple))">${app(c)}</div>`,
+    `<div class="shape arch"><img src="${img(c.img, 1000)}" alt="${t(c.title)}" loading="lazy"></div>`,
+    `<div class="panel-b">${browser(c, 1200)}</div>`][v];
+  return `<a class="cs-item v${v}" href="caso.html?c=${c.slug}" style="animation-delay:${k * 80}ms"><div class="media">${media}</div>${meta(c)}<h3>${t(c.title)}</h3>
+    <p class="res-line"><b>${c.results[1][0]}</b> ${t(c.results[1][1])}</p><span class="ulink">${t(L('Ver caso', 'View case'))} ${KX.arr}</span></a>`;
+}
+function grid() {
+  const list = KX.cases.filter(c => cat === 'all' || c.cat === cat);
+  $('#feat').innerHTML = list[0] ? feat(list[0]) : '';
+  $('#grid').innerHTML = list.slice(1).map(item).join('');
+  document.querySelectorAll('.filter').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === cat));
+  $('#fcount').textContent = `${list.length} ${t(L(list.length === 1 ? 'proyecto' : 'proyectos', list.length === 1 ? 'project' : 'projects'))}`;
+  KX.refresh();
+}
+function render() {
+  const h = KX.cases;
+  $('#hcol').innerHTML = `<div class="shape blob morph a"><img src="${img(h[1].img, 900)}" alt="" ></div><div class="shape circ b" style="box-shadow:0 0 0 8px #fff"><img src="${img(h[0].img, 600)}" alt=""></div><div class="shape round-xl c" style="box-shadow:0 0 0 8px #fff"><img src="${img(h[2].img, 800)}" alt=""></div><span class="orb"></span><div class="float-card dark"><b>${h.length}</b>${t(L('casos demostrativos', 'demo cases'))}</div>`;
+  $('#filters').innerHTML = KX.caseCats.map(([k, n]) => `<button class="filter" data-c="${k}" aria-pressed="${k === cat}">${t(n)}<sup>${k === 'all' ? KX.cases.length : KX.cases.filter(c => c.cat === k).length}</sup></button>`).join('') + `<span class="f-count" id="fcount"></span>`;
+  document.querySelectorAll('.filter').forEach(b => b.onclick = () => {
+    cat = b.dataset.c; const u = new URL(location.href); cat === 'all' ? u.searchParams.delete('cat') : u.searchParams.set('cat', cat); history.replaceState(null, '', u); grid();
+    const top = document.querySelector('.cs-bar').getBoundingClientRect().top; if (top <= 100) scrollTo({ top: scrollY + document.querySelector('#feat').getBoundingClientRect().top - 180, behavior: 'smooth' });
+  });
+  grid();
+}
+KX.onLang(render);
+})();
+</script>
+</body>
+</html>

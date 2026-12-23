@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sistema de diseño — KREXXOR TECH</title><meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Iosevka+Charon+Mono:wght@500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+<style>
+.ds-sec{padding-block:clamp(64px,8vw,110px);border-top:1px solid var(--line-2)}
+.ds-h{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);margin-bottom:44px}
+.ds-h .label{grid-column:1/span 3}.ds-h p{grid-column:4/-1;color:var(--muted);max-width:60ch}
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gutter)}
+.sw div{aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;font-size:.84rem;font-weight:700}
+.sw small{display:block;font-weight:500;opacity:.75}
+.type-row{display:grid;grid-template-columns:160px 1fr;gap:20px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
+.type-row small{color:var(--muted);font-size:.8rem}
+.demo-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.dark-pad{background:var(--purple);padding:30px;color:var(--cream)}
+@media (max-width:760px){.ds-h .label,.ds-h p{grid-column:1/-1}.ds-h p{margin-top:14px}.sw{grid-template-columns:1fr 1fr}.type-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="ds" data-title-en="Design system — KREXXOR TECH">
+<main id="main">
+<section class="sv-hero" style="padding-bottom:70px"><div class="wrap">
+  <span class="label coral">v2 · Editorial</span>
+  <h1 class="mega-title" style="margin-top:24px" data-lines>Sistema<br>de diseño</h1>
+  <p class="lead rv" style="margin-top:30px">Principios: fotografía editorial protagonista, tipografía grande, fondos claros, hairlines en lugar de tarjetas, color con intención (morado para contraste, coral para acción) y movimiento sobrio que respeta <code>prefers-reduced-motion</code>.</p>
+</div></section>
+
+<section class="ds-sec"><div class="wrap">
+  <div class="ds-h"><span class="label">01 · Color</span><p>Mayoría de superficies blancas y hueso. El morado aparece en secciones estratégicas; el coral solo en llamadas a la acción y acentos.</p></div>
+  <div class="sw">
+    <div style="background:var(--paper);box-shadow:inset 0 0 0 1px var(--line-2)">Paper<small>#FFFFFF · fondo base</small></div>
+    <div style="background:var(--bone)">Bone<small>#FBF6F0 · secciones suaves</small></div>
+    <div style="background:var(--cream)">Cream<small>#FCEAD5 · marca</small></div>
+    <div style="background:var(--coral);color:#fff">Coral<small>#FF2E54 · CTA / acento</small></div>
+    <div style="background:var(--purple);color:#fff">Purple<small>#2B0859 · contraste</small></div>
+    <div style="background:var(--ink);color:#fff">Ink<small>#170433 · texto / footer</small></div>
+    <div style="background:var(--muted);color:#fff">Muted<small>#6E6480 · texto secundario</small></div>
+    <div style="background:var(--line-2)">Line<small>#D9D0E2 · hairlines</small></div>
+  </div>
+</div></section>
+
+<section class="ds-sec"><div class="wrap">
+  <div class="ds-h"><span class="label">02 · Tipografía</span><p>Geist para titulares (tracking negativo, peso 500–600). Manrope para texto. Iosevka Charon Mono solo en el logotipo.</p></div>
+  <div class="type-row"><small>Mega · clamp 3.4–9.5rem</small><span class="mega-title" style="font-size:clamp(2.6rem,6vw,6rem)">Nueve oficios</span></div>
+  <div class="type-row"><small>H1 · clamp 2.5–4.9rem</small><h2 style="font-size:var(--t-h1)">Hablemos de tu idea</h2></div>
+  <div class="type-row"><small>H2 · clamp 2–3.6rem</small><h2 style="font-size:var(--t-h2)">Cuatro pasos, cero sorpresas</h2></div>
+  <div class="type-row"><small>Statement</small><p class="statement" style="font-size:clamp(1.5rem,2.6vw,2.4rem)">Somos un equipo de <span class="em">diseñadores</span> en Trujillo.</p></div>
+  <div class="type-row"><small>Lead · Manrope</small><p class="lead">Soluciones web y móviles seguras, modernas y a tu medida.</p></div>
+  <div class="type-row"><small>Label</small><span class="label">Casos de éxito</span></div>
+  <div class="type-row"><small>Logotipo</small><span class="logo">${KMARK}<span>krexxor<small>TECH SOLUTIONS</small></span></span></div>
+</div></section>
+
+<section class="ds-sec"><div class="wrap">
+  <div class="ds-h"><span class="label">03 · Acciones</span><p>Botón píldora con relleno que sube al hover, flecha dibujada en CSS (sin iconos). Enlace subrayado para acciones secundarias.</p></div>
+  <div class="demo-row"><a class="btn" href="#">Cotizar mi proyecto <i class="arr"></i></a><a class="btn btn-ink" href="#">Ver casos <i class="arr"></i></a><a class="btn btn-line" href="#">Secundario</a><a class="btn btn-sm" href="#">Pequeño <i class="arr"></i></a><button class="btn" disabled>Deshabilitado</button><a class="ulink" href="#">Ver todos los servicios <i class="arr"></i></a></div>
+  <div class="dark-pad demo-row" style="margin-top:24px"><a class="btn" href="#">Sobre morado <i class="arr"></i></a><a class="btn btn-line" href="#" style="color:var(--cream)">Línea</a><span class="demo-note" style="color:var(--cream);border-color:rgba(252,234,213,.4)">Casos demostrativos</span></div>
+</div></section>
+
+<section class="ds-sec"><div class="wrap">
+  <div class="ds-h"><span class="label">04 · Formularios</span><p>Etiqueta flotante, foco morado, error y éxito con borde. Chips y control segmentado para elecciones.</p></div>
+  <div class="fgrid" style="max-width:760px">
+    <label class="fld"><input placeholder=" "><span class="fl">Nombre y apellido</span></label>
+    <label class="fld"><input placeholder=" " value="hola@empresa.pe"><span class="fl">Correo</span></label>
+    <label class="fld err"><input placeholder=" " value="12"><span class="fl">Teléfono</span><span class="msg">Ingresa un teléfono válido</span></label>
+    <label class="fld okk"><input placeholder=" " value="KREXXOR"><span class="fl">Empresa</span></label>
+    <label class="fld"><input placeholder=" " disabled><span class="fl">Deshabilitado</span></label>
+    <label class="fld"><select><option>Software a medida</option></select><span class="fl">Me interesa</span></label>
+    <div class="full chips"><label class="chip"><input type="checkbox" checked><span>Apps móviles</span></label><label class="chip"><input type="checkbox"><span>UI/UX Design</span></label><label class="chip"><input type="checkbox"><span>Helpdesk</span></label></div>
+    <div class="full budget"><label><input type="radio" name="b"><span>&lt; 3K</span></label><label><input type="radio" name="b" checked><span>3K – 10K</span></label><label><input type="radio" name="b"><span>10K – 30K</span></label><label><input type="radio" name="b"><span>30K +</span></label></div>
+    <label class="check full"><input type="checkbox" checked><span>Acepto la política de privacidad.</span></label>
+  </div>
+</div></section>
+
+<section class="ds-sec"><div class="wrap">
+  <div class="ds-h"><span class="label">05 · Composiciones</span><p>Cada página usa una composición propia: slider fotográfico (Inicio), índice tipográfico + acordeón (Servicios), split hero (Detalle), scrollytelling (Soluciones), grilla editorial asimétrica (Casos), hero a sangre (Caso), foto + formulario (Contacto).</p></div>
+  <div class="idx"><a class="idx-row" href="#"><span class="n">01</span><h3>Fila de índice</h3><p>Hover desplaza el título y muestra una foto que sigue al cursor.</p><i class="arr"></i></a></div>
+  <div class="proc" style="margin-top:50px"><div><span class="n">01</span><h4>Proceso</h4><p>Columnas con hairlines.</p></div><div><span class="n">02</span><h4>Numeración</h4><p>Coral, Geist 500.</p></div><div><span class="n">03</span><h4>Sin tarjetas</h4><p>Ritmo por líneas, no cajas.</p></div><div><span class="n">04</span><h4>Aire</h4><p>Secciones de 88–176px.</p></div></div>
+</div></section>
+
+<section class="ds-sec"><div class="wrap">
+  <div class="ds-h"><span class="label">06 · Movimiento</span><p>Vanilla JS, sin dependencias. Curva <code>cubic-bezier(.16,1,.3,1)</code>. Todo se desactiva con reduced motion.</p></div>
+  <ul class="ticks" style="max-width:760px">
+    <li><code>.rv</code> — aparición con desplazamiento de 36px</li>
+    <li><code>[data-lines]</code> — titulares línea por línea (separar con &lt;br&gt;)</li>
+    <li><code>.mask</code> — revelado de imagen con cortina + escala</li>
+    <li><code>[data-px]</code> — parallax sutil en fotos a sangre</li>
+    <li><code>[data-count]</code> — contadores · <code>.statement</code> — palabras que se encienden con el scroll</li>
+    <li><code>.hscroll</code> — tira horizontal fijada · <code>.pt</code> — transición entre páginas</li>
+  </ul>
+</div></section>
+</main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>document.querySelectorAll('.type-row .logo').forEach(l => l.innerHTML = l.innerHTML.replace('${KMARK}', KX.kmark('currentColor')));</script>
+</body>
+</html>
